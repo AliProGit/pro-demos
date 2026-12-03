@@ -209,6 +209,7 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
   <div class="wrap">
     <nav aria-label="Sections">
       <a href="#try">Try it</a>
+      <a href="#records">Test cases</a>
       <a href="#list">Journey list</a>
       <a href="#tasks">To-dos</a>
       <a href="#rules">Safety rules</a>
@@ -233,7 +234,7 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
     <div><b>What is new</b><span>The request lives on the Free Goods case (Product Replacement type), uses the Free Goods stages exactly as they are today, and tracks the detail with to-dos.</span></div>
     <div><b>Who is involved</b><span>Program support staff, the patient's treating site (an enrolled patient), the manufacturer, and whoever ships the product.</span></div>
     <div><b>How much work</b><span>About 7.5 build days plus testing. Built with Salesforce settings only, no custom code, no new picklist values.</span></div>
-    <div><b>Status of this design</b><span>v0.2.3 after the 2026-11-05 working call (ticket TD-2280). Nothing has been changed in the live system.</span></div>
+    <div><b>Status of this design</b><span>v0.2.3 after the 2026-11-05 working call (ticket TD-2280). Nothing has been changed in the live system. <b>Updated 2026-11-24:</b> the business answers of 11/23 change six points and the build started in the development sandbox; see "Where we are today". <b>Updated 2026-12-03:</b> the field groundwork is in all three test systems, the two-sprint plan is agreed (target January 3), and 13 questions are open for this session. Production is still unchanged.</span></div>
   </div>
   <div class="techbox tech">Ticket TD-2280 (spike) under epic TD-1429. Supersedes the July 2026 design TD-865 (Alex Shale v1.0). Author Ali Mammadov, 2026-11-03, revised 2026-11-06. Read-only investigation of production.</div>
 </header>
@@ -262,6 +263,75 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
     </div>
   </div>
 </section>
+
+<!-- ===================== TEST CASES (12/03) ===================== -->
+<section id="records">
+  <h2>Test cases: open each step in the test system</h2>
+  <p class="lede">Eight cases in FullUAT, one for each step of the journey, on invented patients named "ZZ Demo". Read the line, press the button, the case opens in a new tab.</p>
+  <table>
+    <thead><tr><th style="width:26%">Step and where the case stands</th><th>What to say</th><th>Open</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>1. Request received</b><br><span class="chip ">New</span></td>
+        <td>A site reports a faulty kit. The associate opens the patient and starts a Free Goods case with Sub Type Product Replacement. Nothing else has happened yet.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yg0naYAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043758 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>2. Collecting documents</b><br><span class="chip amber">Incomplete / Missing Information</span></td>
+        <td>Eligibility is confirmed by a person (appeal denied, site approved). The case waits for the five documents the manufacturer needs.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfdnfYAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043759 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>3. Packet complete</b><br><span class="chip teal">Under Review / Pending Determination</span></td>
+        <td>All documents are in and "Required Documentation Complete" is ticked by the associate. The packet is ready to be e-mailed to the manufacturer.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yelc0YAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043760 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>4. Submitted, waiting</b><br><span class="chip teal">Under Review / Pending Determination · decision Pending</span></td>
+        <td>The packet went out two days ago. Status does not move; the manufacturer decision reads Pending. This is where the 48-hour follow-up reminder will sit.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfCFaYAM/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043761 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>5. Approved, shipping</b><br><span class="chip teal">Under Review / Pending Determination · Approved · Shipped</span></td>
+        <td>The manufacturer approved. PO number is recorded, the kit left with UPS, tracking number is on the case. The case stays open until delivery.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfeBqYAI/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043762 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>6. Delivered and closed</b><br><span class="chip green">Approved / No Restrictions · Shipment Complete</span></td>
+        <td>Delivery is confirmed, the case is closed as Approved. From here the 12-month clock for this site starts.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yes5oYAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043763 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>7. Manufacturer denied</b><br><span class="chip rose">Denied / Coverage Criteria</span></td>
+        <td>The other ending: the manufacturer said no, their comments are the reason on record. Note that the system already asked for a Denial Reason (open point 11).</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yf6F2YAI/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043764 &#8599;</a></td>
+      </tr>
+      <tr>
+        <td><b>8. Cancelled</b><br><span class="chip ">Cancelled / Patient Decision</span></td>
+        <td>Withdrawn or opened in error. Cancelling needs a reason, the same as every other Free Goods case.</td>
+        <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfna6YAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043765 &#8599;</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two" style="margin-top:16px">
+    <div class="panel">
+      <h3>What you will see on the case</h3>
+      <ul>
+        <li><b>The standard Free Goods page.</b> The three Product Replacement sections (Eligibility, Manufacturer Review, Fulfillment) are not on the page yet, so most manufacturer and shipment values are saved on the case but not shown.</li>
+        <li><b>No to-dos and no Missing Information checklist.</b> Those automations are the next two sprints.</li>
+        <li><b>PO Date is empty.</b> Nobody in FullUAT has access to that field yet. PO Number is filled.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>One finding to raise</h3>
+      <p>FullUAT already refuses to deny a Free Goods case without a <b>Denial Reason</b>. That bears on open point 11: do we want a separate Denial Reason for Product Replacement, or are the manufacturer's comments enough? The existing field is already mandatory.</p>
+      <p class="small" style="margin-bottom:0">All eight cases are owned by Ali, on the program "Delcath - Hepzato Kit Access". FullUAT only; not in davidb or Pro-Demo.</p>
+    </div>
+  </div>
+  <p style="margin-top:14px"><a href="#upd-1203">Next: where we stand, the plan and the 13 open points &rarr;</a></p>
+</section>
+
 
 <!-- ===================== JOURNEY LIST ===================== -->
 <section id="list">
@@ -442,10 +512,10 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
 
   <div class="cards">
     <div class="card gate"><h3>1. Under Review gate</h3><p>A case cannot move to Under Review while Missing Information items are still open.</p><div class="techbox tech">Validation rule, <code>RecordType = Free_Goods &amp;&amp; Sub_Type__c = Product Replacement</code>.</div></div>
-    <div class="card gate"><h3>2. Approval needs a PO</h3><p>Recording the manufacturer’s approval requires the PO number and PO date.</p></div>
+    <div class="card gate"><h3>2. Approval needs a PO</h3><p>Recording the manufacturer’s approval requires the PO number and PO date.</p><p class="small">Updated 11/24: not required in iteration 1 (answer of 11/23). PO number and PO date are recorded; the rule is looked at again after Operations testing.</p></div>
     <div class="card gate"><h3>3. Denial needs comments</h3><p>Recording a denial requires the manufacturer’s comments.</p></div>
     <div class="card gate"><h3>4. Delivery needs proof</h3><p>Shipment Complete requires PO number, tracking number and shipment date.</p></div>
-    <div class="card gate"><h3>5. One product per site per year</h3><p>A site cannot have a new request while another replacement for that site was approved within the last 365 days (counted from the PO date). This is why the PO date is captured.</p><div class="techbox tech">Added to <code>PRO_Free_Goods_Fast_Field_Update_Flow</code> for Product Replacement only. Block or warn is decision D4.</div></div>
+    <div class="card gate"><h3>5. One product per site per year</h3><p>A site cannot have a new request while another replacement for that site was approved within the last 365 days (counted from the PO date). This is why the PO date is captured.</p><p class="small">Updated 11/24: a manager must be able to override this block after the client confirms (answer of 11/23, adds build). The general Free Goods duplicate check now compares the Sub Type (TD-2683, sandboxes only).</p><div class="techbox tech">Added to <code>PRO_Free_Goods_Fast_Field_Update_Flow</code> for Product Replacement only. Block or warn is decision D4.</div></div>
   </div>
 
   <div class="panel" style="margin-top:18px">
@@ -483,7 +553,78 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
     <li><b>Aug 26</b><span>Myra notes the client bought this capability in May and that this work depends on the Free Goods design.</span></li>
     <li><b>Oct 2026</b><span>The Free Goods framework goes live (TD-572): case type, stages, six rules and about 30 automations.</span></li>
     <li><b>Nov 2 and 3</b><span>Nicole opens TD-2280 to move the design onto Free Goods. This document is the result.</span></li>
+    <li><b>Nov 18 to 20</b><span>The nine build stories are sized at 88.5 hours (TD-2411, TD-1430 to TD-1437). Every open question is listed: 8 for Operations, 20 business questions.</span></li>
+    <li><b>Nov 23</b><span>Ms. Cross answers the 20 business questions. The enabler story TD-2411 starts in the development sandbox. The Free Goods duplicate check becomes "one active case per Sub Type" in the three sandboxes (TD-2683).</span></li>
+    <li><b>Dec 1</b><span>The five renamed case fields and the PO Date field are in all three test systems. The work is split between three builders.</span></li>
+    <li><b>Dec 3</b><span>Ms. Cross sets the plan: two sprints, delivery target January 3. From December 4 she takes the business owner role on this work (decisions, test steps, sign-off).</span></li>
   </ul>
+
+  <div class="callout" id="upd-1203">
+    <b>Updated 2026-12-03: where we stand for the demo and feedback session</b>
+    <p>The demo above is the design, played on invented data. There is nothing to click in Salesforce yet: the page sections and the automations are the next two sprints. Production is unchanged.</p>
+    <p class="small" style="margin-bottom:2px"><b>In place in the three test systems</b></p>
+    <ul>
+      <li>The five case fields carry the neutral name "Manufacturer" instead of the client name (Decision, Decision Date, Submission Date, Submitted To, Comments).</li>
+      <li>The PO Date field exists. It cannot be edited by the case team yet; field access is the next step.</li>
+      <li>One open case per Sub Type, so a Product Replacement case can be open next to a PAP, Quick Start or Bridge case.</li>
+    </ul>
+    <p class="small" style="margin:10px 0 2px"><b>The plan</b></p>
+    <ul>
+      <li><b>Sprint 22, to December 12:</b> groundwork (TD-2411), the fields on the case page (TD-1430), intake and missing documents (TD-1432), the "Submit packet" to-do (TD-1433), decision and closing (TD-1435).</li>
+      <li><b>Sprint 23, December 14 to January 3:</b> the 12-month rule (TD-1431), the follow-up (TD-1434), shipment and delivery (TD-1436), lock and history (TD-1437).</li>
+      <li><b>Who:</b> Ali builds the fields and the automations; Niti builds the set-up and the page; Azmath does the dependency check, field access, reviews, test data and the lock story. Nobody reviews their own work, and nothing goes to production without the deployment gate.</li>
+    </ul>
+    <p class="small" style="margin:10px 0 2px"><b>Test cases to open during the session (FullUAT, invented patients "ZZ Demo")</b></p>
+    <ul>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yg0naYAA/view" target="_blank" rel="noopener"><b>00043758</b> Request received</a>: New</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfdnfYAA/view" target="_blank" rel="noopener"><b>00043759</b> Collecting documents</a>: Incomplete / Missing Information</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yelc0YAA/view" target="_blank" rel="noopener"><b>00043760</b> Packet complete</a>: Under Review / Pending Determination, packet not sent yet</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfCFaYAM/view" target="_blank" rel="noopener"><b>00043761</b> Submitted, waiting</a>: Under Review / Pending Determination, submitted, decision Pending</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfeBqYAI/view" target="_blank" rel="noopener"><b>00043762</b> Approved, shipping</a>: Under Review / Pending Determination, decision Approved, Shipped</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yes5oYAA/view" target="_blank" rel="noopener"><b>00043763</b> Delivered and closed</a>: Approved / No Restrictions, Shipment Complete</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yf6F2YAI/view" target="_blank" rel="noopener"><b>00043764</b> Manufacturer denied</a>: Denied / Coverage Criteria</li>
+      <li><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfna6YAA/view" target="_blank" rel="noopener"><b>00043765</b> Cancelled</a>: Cancelled / Patient Decision</li>
+    </ul>
+    <p class="small">These show the case as the team sees it today: the standard Free Goods page. The Product Replacement sections are not on the page yet (TD-1430), so the manufacturer and shipment values are saved on the case but most are not visible on screen; there are no to-dos and no Missing Information checklist, because those automations are not built. PO Date is empty: nobody has access to that field yet (TD-2603).</p>
+    <p class="small" style="margin:10px 0 2px"><b>What we need from this session (13 open points)</b></p>
+    <ol>
+      <li><b>The fields:</b> the final list, their order, and which are read-only, for the three sections (Eligibility, Manufacturer Review, Fulfillment). This blocks the page.</li>
+      <li><b>The two to-do fields</b> for the manufacturer's decision and comments: keep and rename them, or delete them?</li>
+      <li><b>Guidance text</b> on the stage bar: which stages, what wording?</li>
+      <li><b>No "Submitted" status:</b> is it fine that the open to-do shows the stage (Under Review, Pending Determination)?</li>
+      <li><b>"Submit packet" to-do:</b> the wording of the standard instruction.</li>
+      <li><b>Who owns the to-dos</b> when the case sits in a queue?</li>
+      <li><b>Who confirms delivery:</b> Operations or the treating site?</li>
+      <li><b>Who creates the case:</b> the associate, from the patient record?</li>
+      <li><b>Missing documents:</b> may a manager let a case move forward anyway?</li>
+      <li><b>The submission record:</b> the date only, or also time, who, how and notes?</li>
+      <li><b>A denial:</b> its own Denial Reason field, or are the manufacturer's comments enough?</li>
+      <li><b>Closing reasons:</b> the list of denial and cancellation reasons for Product Replacement.</li>
+      <li><b>What locks when the case closes:</b> the whole case, or only the decision and PO fields? Shipment is tracked after an approved case closes, so a full lock would block the shipment and delivery to-dos.</li>
+    </ol>
+    <div class="techbox tech">Renames: davidb 11/23, FullUAT and Pro-Demo 12/01 (TD-2597). Pro_PO_Date__c: davidb since July, FullUAT and Pro-Demo 12/01 (TD-2599). Not done: Task fields (TD-2598), Financial Assistance and Travel Assistance clean-up (TD-2600, TD-2601), field access (TD-2603), dependency check for production (TD-2606). Questions 1 to 8 = A1 to A8; 9 to 13 = B1, B6, B11, B12, B19.</div>
+  </div>
+
+  <div class="callout" id="upd-1124">
+    <b>Updated 2026-11-24: what changed since this page was written</b>
+    <p>The interactive demo and the checklist above still play design v0.2.3 of 11/06. Production is unchanged.</p>
+    <p class="small" style="margin-bottom:2px"><b>Built in sandboxes</b></p>
+    <ul>
+      <li><b>Enabler TD-2411, started 11/23, development sandbox only.</b> The five case fields are renamed from the client name to "Manufacturer" (Decision, Decision Date, Submission Date, Submitted To, Comments). Not done yet: the two task fields (waits on Operations), the other sandboxes, production.</li>
+      <li><b>One active case per Sub Type (TD-2683), 11/23, in davidb, FullUAT and Pro-Demo; in UAT.</b> A patient can have a Product Replacement case open at the same time as a PAP, Quick Start or Bridge case in the same program. Two open cases of the same Sub Type are still blocked, and the message names the Sub Type. Production keeps the older check until the UAT test and the deployment gate.</li>
+    </ul>
+    <p class="small" style="margin:10px 0 2px"><b>Business answers of 11/23 that change the design for iteration 1</b></p>
+    <ul>
+      <li>"Required documentation complete" is ticked by the associate. No automation sets it.</li>
+      <li>No eligibility attestation step is required before the packet is submitted.</li>
+      <li>PO number and PO date are recorded but not required to record an approval; looked at again after Operations testing.</li>
+      <li>The follow-up to-do can be completed with no decision entered; looked at again in UAT.</li>
+      <li>Product Replacement gets its own closing reasons for a denial or a cancellation, instead of reusing Coverage Criteria. Values come from Operations. This adds build.</li>
+      <li>A manager can override the 12-month site block after the client confirms. This adds build.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0">Still open: the 8 questions with Operations (field list and order, the two task fields, Path text, task wording and owner, who confirms delivery, who creates the case) and 5 passed on to them (manager exception for missing documents, submission record, denial reason field, closing reason values, what locks at closure).</p>
+    <div class="techbox tech">TD-2411: Case fields Pro_Manufacturer_Decision__c, Pro_Manufacturer_Decision_Date__c, Pro_Manufacturer_Submission_Date__c, Pro_Submitted_To_Manufacturer__c, Pro_Manufacturer_Comments__c in davidb. TD-2683: flow PRO_Free_Goods_Fast_Field_Update_Flow, lookup Get_Duplicate_Case filters on Sub_Type__c; davidb v10, FullUAT v5, Pro-Demo v6; production v1 unchanged. Records: docs/td-2280/2026-11-23-product-replacement-answers-and-build-start.md, docs/free-goods/2026-11-23-TD-2683-one-active-case-per-sub-type.md.</div>
+  </div>
 
   <div class="two">
     <div class="panel">
@@ -532,7 +673,7 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
 <!-- ===================== DECISIONS ===================== -->
 <section id="decisions">
   <h2>Decisions needed before build</h2>
-  <p class="lede">State after the 2026-11-05 working call: two are decided, seven are open. Tick them off as you go; the counter keeps score (it only lives on this page).</p>
+  <p class="lede">State after the 2026-11-05 working call: two are decided, seven are open. (Updated 11/24: the business answers of 11/23 are listed under "Where we are today"; the cards below are the 11/05 state.) Tick them off as you go; the counter keeps score (it only lives on this page).</p>
   <p><b id="dcount">0 of 9</b> decided</p>
   <div class="dgrid" id="dgrid"></div>
 </section>
@@ -541,13 +682,15 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
 <section id="plan">
   <h2>Build plan</h2>
   <p class="lede">Nine follow-on stories replace the eight written for Financial Assistance (TD-1430 to TD-1437). Estimate: about 7.5 build days plus testing, all done with Salesforce settings and automations. No new objects, no custom code, no picklist changes.</p>
+  <p class="small">Updated 11/24: the nine stories were sized on 11/18 at 88.5 hours in total. TD-2411 (enabler) is in progress since 11/23. The 11/23 answers remove four pieces of build and add two (own closing reasons, manager override), so the estimate will be revised.</p>
+  <p class="small">Updated 12/03: the stories run in two sprints, Sprint 22 to December 12 and Sprint 23 from December 14 to January 3 (delivery target). See "Where we are today" for who builds what.</p>
   <div id="stories" style="margin-top:16px"></div>
 
   <h3 style="margin-top:28px">What this design deliberately does not do</h3>
   <div class="cards">
     <div class="card"><h3>No separate request object</h3><p>One request, one decision, one shipment, so one case is enough. Same conclusion as July.</p></div>
     <div class="card"><h3>No automated integrations</h3><p>No manufacturer connection, email automation or courier link in Phase 1. Submission stays a manual Outlook email.</p></div>
-    <div class="card"><h3>No change for other programs</h3><p>PAP, Quick Start and Bridge keep working as they do today. The only touch is one extra condition on the document-check automation and a Product Replacement exemption on the HIPAA creation rule.</p></div>
+    <div class="card"><h3>No change for other programs</h3><p>PAP, Quick Start and Bridge keep working as they do today. The only touch is one extra condition on the document-check automation and a Product Replacement exemption on the HIPAA creation rule.</p><p class="small">Updated 11/24: one more change, asked for by Operations on 11/23 (TD-2683, sandboxes only): cases of different Sub Types can be open together for one patient; two of the same cannot.</p></div>
     <div class="card"><h3>No provider-level replacement</h3><p>A site's own allowance (one vial per period with no named patient) is a different business rule and is out of scope. This design supports replacement for an enrolled patient.</p></div>
     <div class="card"><h3>No migration of the first program</h3><p>Moving the first program off the older system is a separate project, and it is the reason eligibility is confirmed by hand.</p></div>
   </div>
@@ -576,7 +719,7 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
   </div>
 </section>
 
-<footer>v0.2.3 (2026-11-06), ticket TD-2280 under epic TD-1429. The patient, site and values in the demo are invented for illustration. Nothing here changes the live Salesforce org.</footer>
+<footer>v0.2.3 (2026-11-06), ticket TD-2280 under epic TD-1429. The patient, site and values in the demo are invented for illustration. Nothing here changes the live Salesforce org. Updated 2026-11-24: status line, history, the "what changed" box under "Where we are today", notes on rules 2 and 5, the build plan and the "other programs" card.</footer>
 </main>
 
 <script>
@@ -654,6 +797,7 @@ function closeTask(n){ s.tasks.forEach(t=>{ if(t.n===n) t.open=false; }); }
 const docList = () => s.hipaaItem ? DOCS : DOCS.slice(1);
 const docIdx = i => s.hipaaItem ? i : i+1;
 
+const REC = {"new":["00043758","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yg0naYAA/view"],"docs":["00043759","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfdnfYAA/view"],"ready":["00043760","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yelc0YAA/view"],"sent":["00043761","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfCFaYAM/view"],"fulfil":["00043762","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfeBqYAI/view"],"done":["00043763","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yes5oYAA/view"],"denied":["00043764","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yf6F2YAI/view"],"cancelled":["00043765","https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfna6YAA/view"]};
 /* ---------- stage copy ---------- */
 const COPY = {
   pre:{ t:"Start a request", who:"Support associate",
@@ -988,7 +1132,7 @@ function actionsHtml(){
 
 function renderMove(){
   const c = COPY[s.stage];
-  let h = `<h3>${c.t}</h3><div class="who">Who acts: ${c.who}</div><p>${c.p}</p><div class="techbox tech">${esc(c.tech)}</div>`;
+  let h = `<h3>${c.t}</h3><div class="who">Who acts: ${c.who}</div><p>${c.p}</p>${REC[s.stage] ? `<p style="margin:8px 0 0"><a href="${REC[s.stage][1]}" target="_blank" rel="noopener" style="font-weight:600">Open the test case for this step in FullUAT (${REC[s.stage][0]}) &#8599;</a></p>` : ""}<div class="techbox tech">${esc(c.tech)}</div>`;
   h += `<div class="actions">${actionsHtml()}</div>`;
   if(s.err){
     h += `<div class="alert ${s.err.kind==="team"?"team":""}" role="alert"><b>${esc(s.err.title)}</b><br>${esc(s.err.msg)}${s.err.tech?`<div class="techbox tech">${esc(s.err.tech)}</div>`:""}</div>`;
