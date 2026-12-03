@@ -267,47 +267,47 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
 <!-- ===================== TEST CASES (12/03) ===================== -->
 <section id="records">
   <h2>Test cases: open each step in the test system</h2>
-  <p class="lede">Eight cases in FullUAT, one for each step of the journey, on invented patients named "ZZ Demo". Read the line, press the button, the case opens in a new tab.</p>
+  <p class="lede"><b>These are Free Goods cases</b> (case type Free Goods, Sub Type Product Replacement), not Financial Assistance cases. Eight cases in FullUAT, one for each step of the journey, on invented patients named "ZZ Demo". Read the line, press the button, the case opens in a new tab.</p>
   <table>
     <thead><tr><th style="width:26%">Step and where the case stands</th><th>What to say</th><th>Open</th></tr></thead>
     <tbody>
       <tr>
-        <td><b>1. Request received</b><br><span class="chip ">New</span></td>
+        <td><b>1. Request received</b><br><span class="chip ">New</span><br><span class="small" data-todos>To-dos: none yet</span></td>
         <td>A site reports a faulty kit. The associate opens the patient and starts a Free Goods case with Sub Type Product Replacement. Nothing else has happened yet.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yg0naYAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043758 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>2. Collecting documents</b><br><span class="chip amber">Incomplete / Missing Information</span></td>
+        <td><b>2. Collecting documents</b><br><span class="chip amber">Incomplete / Missing Information</span><br><span class="small" data-todos>To-dos: none; this step is the document checklist</span></td>
         <td>Eligibility is confirmed by a person (appeal denied, site approved). The case waits for the five documents the manufacturer needs.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfdnfYAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043759 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>3. Packet complete</b><br><span class="chip teal">Under Review / Pending Determination</span></td>
+        <td><b>3. Packet complete</b><br><span class="chip teal">Under Review / Pending Determination</span><br><span class="small" data-todos>To-dos: <b>1 open</b>: Submit packet to manufacturer</span></td>
         <td>All documents are in and "Required Documentation Complete" is ticked by the associate. The packet is ready to be e-mailed to the manufacturer.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yelc0YAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043760 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>4. Submitted, waiting</b><br><span class="chip teal">Under Review / Pending Determination · decision Pending</span></td>
+        <td><b>4. Submitted, waiting</b><br><span class="chip teal">Under Review / Pending Determination · decision Pending</span><br><span class="small" data-todos>To-dos: 1 done, <b>1 open</b>: Follow up with manufacturer</span></td>
         <td>The packet went out two days ago. Status does not move; the manufacturer decision reads Pending. This is where the 48-hour follow-up reminder will sit.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfCFaYAM/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043761 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>5. Approved, shipping</b><br><span class="chip teal">Under Review / Pending Determination · Approved · Shipped</span></td>
+        <td><b>5. Approved, shipping</b><br><span class="chip teal">Under Review / Pending Determination · Approved · Shipped</span><br><span class="small" data-todos>To-dos: 3 done, <b>1 open</b>: Confirm delivery</span></td>
         <td>The manufacturer approved. PO number is recorded, the kit left with UPS, tracking number is on the case. The case stays open until delivery.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfeBqYAI/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043762 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>6. Delivered and closed</b><br><span class="chip green">Approved / No Restrictions · Shipment Complete</span></td>
+        <td><b>6. Delivered and closed</b><br><span class="chip green">Approved / No Restrictions · Shipment Complete</span><br><span class="small" data-todos>To-dos: all 4 done</span></td>
         <td>Delivery is confirmed, the case is closed as Approved. From here the 12-month clock for this site starts.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yes5oYAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043763 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>7. Manufacturer denied</b><br><span class="chip rose">Denied / Coverage Criteria</span></td>
+        <td><b>7. Manufacturer denied</b><br><span class="chip rose">Denied / Coverage Criteria</span><br><span class="small" data-todos>To-dos: 2 done (submit, follow up)</span></td>
         <td>The other ending: the manufacturer said no, their comments are the reason on record. Note that the system already asked for a Denial Reason (open point 11).</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yf6F2YAI/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043764 &#8599;</a></td>
       </tr>
       <tr>
-        <td><b>8. Cancelled</b><br><span class="chip ">Cancelled / Patient Decision</span></td>
+        <td><b>8. Cancelled</b><br><span class="chip ">Cancelled / Patient Decision</span><br><span class="small" data-todos>To-dos: none</span></td>
         <td>Withdrawn or opened in error. Cancelling needs a reason, the same as every other Free Goods case.</td>
         <td style="white-space:nowrap"><a href="https://pro-spectus--fulluat.sandbox.my.salesforce.com/lightning/r/Case/500QL00000yfna6YAA/view" target="_blank" rel="noopener" style="display:inline-block;padding:7px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none">Open 00043765 &#8599;</a></td>
       </tr>
@@ -319,7 +319,8 @@ a.textContent='Open full screen \u2197';document.body.appendChild(a);});})();</s
       <h3>What you will see on the case</h3>
       <ul>
         <li><b>The standard Free Goods page.</b> The three Product Replacement sections (Eligibility, Manufacturer Review, Fulfillment) are not on the page yet, so most manufacturer and shipment values are saved on the case but not shown.</li>
-        <li><b>No to-dos and no Missing Information checklist.</b> Those automations are the next two sprints.</li>
+        <li><b>The to-dos are there, made by hand.</b> Open the Activity panel on the case: the four to-dos (submit packet, follow up, confirm shipment, confirm delivery) sit where the automation will put them. They use an existing task type as a stand-in; the real type "Manufacturer Review Request" is not built yet.</li>
+        <li><b>No Missing Information checklist.</b> That automation is in Sprint 22.</li>
         <li><b>PO Date is empty.</b> Nobody in FullUAT has access to that field yet. PO Number is filled.</li>
       </ul>
     </div>
