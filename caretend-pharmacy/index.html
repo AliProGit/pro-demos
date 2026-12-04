@@ -107,7 +107,7 @@ small.src{color:var(--ink3);font-size:12px}
 </head>
 <body>
 <header>
-  <div><h1>CareTend pharmacy data into Salesforce</h1><div class="sub">What happens when a pharmacist fills a prescription, step by step. Synthetic data only. State: dev build 2026-11-17.</div></div>
+  <div><h1>CareTend pharmacy data into Salesforce</h1><div class="sub">What happens when a pharmacist fills a prescription, step by step. Synthetic data only. State: dev build 2026-11-17. <b>Updated 2026-11-24:</b> live in production since 11/24 (section 6).</div></div>
   <div class="hdr-r"><button class="ghost" id="notesBtn">Presenter notes</button><button class="ghost" id="resetBtn">Reset</button></div>
 </header>
 <div class="wrap">
@@ -119,7 +119,7 @@ small.src{color:var(--ink3);font-size:12px}
   <a data-s="try">4. Try a scenario</a>
   <a data-s="watch">5. On hold and watch items</a>
   <a data-s="who">6. Who sees it, where we are</a>
-  <div class="hint">About 12 minutes. Every number here is from the dev build, the Jira tickets and the sandbox read-backs of 11/16 and 11/17. Names, ids and NDCs on this page are invented.</div>
+  <div class="hint">About 12 minutes. Every number here is from the dev build, the Jira tickets and the sandbox read-backs of 11/16 and 11/17. Names, ids and NDCs on this page are invented. Updated 2026-11-24: sections 5 and 6 carry the production go-live of 11/23 and 11/24 (counts only).</div>
 </nav>
 <main>
 
@@ -130,7 +130,8 @@ small.src{color:var(--ink3);font-size:12px}
     <div class="tile ok"><div class="v">21</div><div class="l">pharmacy fields on the prescription</div><div class="d">built 11/11 (davidb, FullUAT), 11/16 (Pro-Demo)</div></div>
     <div class="tile ok"><div class="v">16</div><div class="l">flow in from CareTend today</div><div class="d">of 19 that MuleSoft was asked to map</div></div>
     <div class="tile warn"><div class="v">3</div><div class="l">on hold</div><div class="d">Refills Authorized, DAW Code, Prescriber NPI</div></div>
-    <div class="tile"><div class="v">30 min</div><div class="l">sync cadence (dev)</div><div class="d">at :02 and :32, two-minute safety cutoff</div></div>
+    <div class="tile"><div class="v">30 min</div><div class="l">sync cadence (dev and production)</div><div class="d">at :02 and :32, two-minute safety cutoff</div></div>
+    <div class="tile ok"><div class="v">11/24</div><div class="l">live in production</div><div class="d">MuleSoft 11/23 10:05 pm ET, Salesforce build 11:05 pm ET, switch ON 12:13 am ET</div></div>
   </div>
   <div class="stores">
     <div class="store ct" id="st-ct"><h3>CareTend</h3><div class="kv"><b>What</b>Pharmacy system. Orders, prescriptions, fills, drugs, providers.</div><div class="kv"><b>Who touches it</b>Pharmacists, intake</div><div class="kv"><b>Tables used</b>PATIENTORDER, PRESCRIPTION, PRESCRIPTIONDOSE, PRESCRIPTIONFILL, DRUG, PARTYLICENSE</div></div>
@@ -176,7 +177,7 @@ small.src{color:var(--ink3);font-size:12px}
 
 <section id="watch">
   <h2>On hold and watch items</h2>
-  <p class="lede">Nothing here blocks the end-to-end test. Each one is a decision or a one-line fix, and each has an owner.</p>
+  <p class="lede">Nothing here blocks the end-to-end test. Each one is a decision or a one-line fix, and each has an owner. Updated 2026-11-24: the Cadence row is corrected and one row is added from the production go-live. The other rows are as written on 11/17 and were not re-checked.</p>
   <table>
     <thead><tr><th>Item</th><th>What the data says</th><th>Proposal</th><th>Owner</th></tr></thead>
     <tbody>
@@ -188,7 +189,8 @@ small.src{color:var(--ink3);font-size:12px}
       <tr><td><b>Dosage Form</b></td><td>Null on all five dev test prescriptions.</td><td>Check the CareTend TEST data has a dosage form; otherwise the join is wrong.</td><td>Frey, Emily/Chris</td></tr>
       <tr><td><b>Unknown codes</b></td><td>An Origin or DEA code the translation table does not know is dropped silently.</td><td>Log it in Mule or extend the Salesforce picklist when CareTend adds codes.</td><td>Frey</td></tr>
       <tr><td><b>Zero values</b></td><td>Quantity 0 and Refills Allowed 0 are real CareTend zeros (seen on the Pedmark test row).</td><td>Review team reads 0 as "not set in CareTend".</td><td>Ops</td></tr>
-      <tr><td><b>Cadence</b></td><td>Dev runs every 30 minutes; production today runs hourly.</td><td>Decide the production cadence before switch-on.</td><td>Ali, Frey</td></tr>
+      <tr><td><b>Cadence</b></td><td>Dev runs every 30 minutes. Production also runs every 30 minutes since the 11/23 deploy (runs seen at :02 and :32).</td><td class="ok">Settled with the go-live.</td><td>Ali, Frey</td></tr>
+      <tr><td><b>One bad record stops a load</b> (new 11/24)</td><td>In production one CareTend record with an invalid birth date is rejected on every run. The load stops there, so 155 prescriptions wait behind it and each run starts again from the beginning.</td><td class="bad">Correct or skip that record now. Then the error guard (DD-1111): a rejected record is written to an Integration Error list in Salesforce and the load continues to the end. The Salesforce side (TD-2696) is built in davidb, FullUAT and Pro-Demo; not in production yet.</td><td>Frey, Ali</td></tr>
     </tbody>
   </table>
 </section>
@@ -197,7 +199,7 @@ small.src{color:var(--ink3);font-size:12px}
   <h2>Who sees it, and where we are</h2>
   <div class="two">
     <div>
-      <h3>Access to the pharmacy block (sandboxes, read back 11/17)</h3>
+      <h3>Access to the pharmacy block (sandboxes, read back 11/17; production row updated 11/24)</h3>
       <table>
         <thead><tr><th>Who</th><th>How</th><th>Pharmacy fields</th></tr></thead>
         <tbody>
@@ -206,7 +208,7 @@ small.src{color:var(--ink3);font-size:12px}
           <tr><td>Admins</td><td>System Administrator profile</td><td class="ok">write</td></tr>
           <tr><td>Everyone with EHR object access</td><td>PRO EHR Object Access set</td><td class="ok">read</td></tr>
           <tr><td>Portal (Heroku)</td><td>Heroku integration set, object read added 11/17</td><td class="warn">read these 21 fields only; the rest of the prescription is not yet visible to the portal</td></tr>
-          <tr><td>Production</td><td>nothing deployed yet</td><td class="bad">in the switch-on package</td></tr>
+          <tr><td>Production (updated 11/24)</td><td>Salesforce build deployed 11/23 11:05 pm ET with access for the six reviewers and the integration user; switch ON 11/24 12:13 am ET</td><td class="ok">all 21 fields exist in production (configuration read 11/24)</td></tr>
         </tbody>
       </table>
     </div>
@@ -217,13 +219,18 @@ small.src{color:var(--ink3);font-size:12px}
         <li><b>11/16 Pro-Demo catches up</b><span>Fields, layouts, list view and integration-user access deployed to Pro-Demo (Frey had found 3 of 22).</span></li>
         <li><b>11/16 MuleSoft dev build</b><span>Frey maps 16 fields, tests on five CareTend TEST prescriptions; 30 records processed in the 19:00 run.</span></li>
         <li><b>11/17 Access complete</b><span>Admins, review team, integration user and portal set in all three sandboxes.</span></li>
-        <li class="next"><b>Next: end-to-end in Pro-Demo</b><span>Frey, Emily, Chris: new fill in CareTend TEST, wait one cycle, check the Pharmacy Details section.</span></li>
-        <li class="next"><b>Then FullUAT</b><span>Sara and Rachel see the block on live-shaped data.</span></li>
-        <li class="hold"><b>Production</b><span>With the CareTend switch-on package, through the deployment gate. Not before.</span></li>
+        <li class="next"><b>Planned on 11/17: end-to-end in Pro-Demo</b><span>Frey, Emily, Chris: new fill in CareTend TEST, wait one cycle, check the Pharmacy Details section.</span></li>
+        <li class="next"><b>Planned on 11/17: then FullUAT</b><span>Sara and Rachel see the block on live-shaped data. (These two planned steps were not re-checked on 11/24.)</span></li>
+        <li><b>11/23 10:05 pm ET MuleSoft in production</b><span>New version with the pharmacy details and the CareTend patient id. The first two runs failed because the integration user had no access to the new fields yet. New rule: field access is deployed together with the field, before any other system goes live.</span></li>
+        <li><b>11/23 11:05 pm ET Salesforce build in production</b><span>3 new fields, matching service, page layout, 11 list views, access for reviewers and the integration user. Through the deployment gate.</span></li>
+        <li><b>11/24 12:13 am ET Switch ON in production</b><span>217 prescriptions in Salesforce (was 169), 149 linked to a patient automatically, 79 in the review list, 125 patient records now carry the CareTend id.</span></li>
+        <li class="hold"><b>Open: one record holds a load back</b><span>One CareTend record with an invalid birth date; 155 prescriptions wait behind it. See section 5.</span></li>
+        <li class="next"><b>Next: error guard and inventory</b><span>DD-1111 error guard with the Integration Error list (TD-2696, sandboxes only today); DD-1110 list of all MuleSoft APIs and integration users.</span></li>
       </ul>
     </div>
   </div>
   <div class="callout ok"><b>What changes for Operations:</b> SIG, quantity, day supply, refills, fill dates, dispensed NDC and prescriber identifiers appear on the prescription without typing. Two fields stay manual until CareTend has the right value.</div>
+  <div class="callout info"><b>Updated 2026-11-24.</b> What changed on this page: production status (live since 11/24), the go-live counts in the timeline, the Cadence row, and a new watch item for the record that stops a load, with the error guard (DD-1111, TD-2696). Counts are from production; no patient data.</div>
   <div class="notes">Close on the timeline. The ask of the audience: Sara confirms the three "ask Sara" rows in section 5; everything else is engineering.</div>
 </section>
 

@@ -124,7 +124,7 @@ code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:.9em}
 </head>
 <body>
 <header>
-  <div><h1>Zip to Sales Rep: one row, the whole field team</h1><div class="sub">How a client's Sales Rep, FRM, ARM, CTN and FAM get onto a patient case. Read from production and fulluat on 10 and 11 Nov 2026, plus Azmath's walkthrough on the 09:50 call. Counts only, no patient data, people shown as roles.</div></div>
+  <div><h1>Zip to Sales Rep: one row, the whole field team</h1><div class="sub">How a client's Sales Rep, FRM, ARM, CTN and FAM get onto a patient case. Read from production and fulluat on 10 and 11 Nov 2026, plus Azmath's walkthrough on the 09:50 call. Counts only, no patient data, people shown as roles. <b>Updated 2026-11-24:</b> the one-file import tool is live in production since 11/23 (sections 3, 6 and 10).</div></div>
   <div class="hdr-r">
     <div class="switch" id="modeSwitch"><button data-m="today" class="on">TODAY</button><button data-m="target">TARGET</button></div>
     <button class="ghost" onclick="document.body.classList.toggle('notes')" title="presenter notes (N)">Notes</button>
@@ -157,7 +157,7 @@ code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:.9em}
   <div class="tile ok"><div class="v">1</div><div class="l">table answers the question</div><div class="d">Zip to Sales Rep: for this program, in this zip, who is the Sales Rep, FRM, ARM, CTN and FAM.</div></div>
   <div class="tile ok"><div class="v">0</div><div class="l">cases can pick a foreign rep</div><div class="d">The flows stop when a program has no zip table. New rows must have a program and a zip.</div></div>
   <div class="tile ok"><div class="v">5 + 1</div><div class="l">roles filled from one row</div><div class="d">Sales Rep, FRM, ARM, CTN, FAM, plus Case Manager. Matched on program + territory. Upper or lower case does not matter.</div></div>
-  <div class="tile ok"><div class="v">8 → 53</div><div class="l">YcanthRx enrollment cases with their FRM</div><div class="d">Live in prod since 11 Nov. Overnight batch 12 Nov: 0 errors, 0 cases on a foreign row, 0 foreign reps. Nightly job runs at midnight ET. Upload screens still in UAT.</div></div>
+  <div class="tile ok"><div class="v">8 → 53</div><div class="l">YcanthRx enrollment cases with their FRM</div><div class="d">Live in prod since 11 Nov. Overnight batch 12 Nov: 0 errors, 0 cases on a foreign row, 0 foreign reps. Nightly job runs at midnight ET. Updated 11/24: the upload screens are in production, and the one-file import tool went live there on 11/23.</div></div>
 </div>
 <div class="callout ok">Load the client file once. The trigger fills the team on the zip row. The flows and the nightly batch copy the team onto the cases. Everyone can see which row the case came from.</div>
 </div>
@@ -324,6 +324,20 @@ code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:.9em}
   </table>
 </div>
 
+<div class="rj-step" id="one-file-1124">
+  <h3>New since 11/23: one file, one upload (TD-2663)</h3>
+  <div class="who"><b>Who:</b> an administrator, on the Zip Import page. <b>Clicks:</b> choose the Program, drop the client's territory file as it was sent, read the preview (nothing is saved yet), press Import. <b>What gets created:</b> the people and the zip rows together, from the one file.</div>
+  <table class="tt">
+    <tr><th>What the one-file import does</th><th>Result</th></tr>
+    <tr><td>Finds every person in the file once</td><td>field-team contacts are matched or created; a case manager is matched to an active user, never created</td></tr>
+    <tr><td>Saves the zip rows by program + zip</td><td>the people on each row come straight from the file; a blank cell never clears a saved value</td></tr>
+    <tr><td>The same file is uploaded a second time</td><td>0 created, 0 updated; nothing is ever deleted</td></tr>
+    <tr><td>A row cannot be saved</td><td>it is listed with the reason, and the list can be downloaded</td></tr>
+    <tr><td>The two-step way above</td><td>still there, under "Other imports" (people only, zip rows only)</td></tr>
+  </table>
+  <div class="who"><b>Where it stands (updated 2026-11-24):</b> live in production since the evening of 11/23, through the deployment gate (10 components, 50 of 50 tests). The screen is for administrators only. No file has been loaded with it in production yet. Lembaz Family Support still has no zip rows: the territory file is awaited, and its data load goes through its own gate. Still open: the click-through in a browser as an administrator and as a standard user.</div>
+</div>
+
 </div>
 <div class="notes">Walk this page top to bottom in two minutes. Point at the green cells each time: those are the ones nobody types. Step 3 is the one Azmath cares about: existing cases, no manual batch.</div>
 </section>
@@ -414,6 +428,7 @@ code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:.9em}
 <tr><td>Rows</td><td>1,356,464 (about 287k real)</td><td>50,893</td></tr>
 </table>
 <div class="callout ok">Prod status: components deployed (0AfPl0000038xVpKAI, flows v3 and v4 active) and <b>switched on for YcanthRx</b> on 11 Nov after Azmath's T1/T2 sign-off: flag on, 21 wrongly linked cases cleared, nightly batch at midnight PT, one-time YcanthRx re-stamp at 00:05 PT on 12 Nov. The new upload screens (Program search, record type, Zip Import tab) are fulluat-only until the working session on 12 Nov.</div>
+<div class="callout ok"><b>Updated 2026-11-24.</b> The upload screens and the Zip Import page are in production. On 11/23 (evening, ET) the <b>one-file territory import tool</b> (TD-2663) was deployed to production through the deployment gate: 0AfPl000003DK2PKAW, 10 components, 50 of 50 tests; the program picker lists the 20 programs. Administrators only; no access was widened. No file has been loaded yet. Lembaz Family Support has no zip rows; its file and data load are a separate, gated step.</div>
 </div>
 <div class="target-only">
 <span class="mode target">TARGET: both orgs identical for this chain</span>
@@ -520,6 +535,7 @@ code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:.9em}
 <li><b>Rachel:</b> review Azmath's results; T2, T8, T12, T13 are click-through.</li>
 <li><b>12 Nov, overnight result:</b> both batch runs completed at midnight ET, 208 batches each, 0 errors. YcanthRx enrollment cases with an FRM went from <b>8 to 53</b> of 1,032, every one of them linked to a YcanthRx zip row; cases on a program-less row: <b>0</b>; foreign Sales Reps: <b>0</b>. The nightly job is waiting for tonight.</li>
 <li><b>12 Nov, Azmath + Ali:</b> working session on the upload screens (Program search, record type column, Zip Import tab); then those go to prod.</li>
+<li><b>23 Nov (added 11/24):</b> the one-file territory import tool (TD-2663) is live in production: one upload creates the people and the zip rows. Next: the browser click-through, then the Lembaz territory file and its data load through its own gate.</li>
 <li><b>KAD:</b> on hold until Ali decides how KAD reps are identified (today they are Sales Rep contacts on 130 cases).</li>
 </ul></div>
 <div class="owner"><h3 style="margin-top:0">After the deploy</h3><ul class="plan">
